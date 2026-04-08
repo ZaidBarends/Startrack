@@ -53,7 +53,6 @@ Rails 8 foundation for the Freelancer Toolkit (client management, projects, invo
 
 ## Notes
 
-- This environment currently does not have a running PostgreSQL service, so migrations/tests were not executable inside this session.
 - Next implementation milestone: contract and expense full CRUD + invoice line item editor + payment workflow wiring.
 
 ## Google Calendar setup
