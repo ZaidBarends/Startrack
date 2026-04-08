@@ -1,0 +1,26 @@
+one:
+  account: one
+  user: one
+  client: one
+  title: Proposal review
+  description: Review proposal draft
+  event_type: custom
+  status: scheduled
+  start_at: <%= Time.current.change(hour: 10, min: 0) %>
+  end_at: <%= Time.current.change(hour: 11, min: 0) %>
+  all_day: false
+  sync_status: pending
+
+task_event:
+  account: one
+  user: one
+  client: one
+  task: one
+  title: Follow up kickoff notes
+  description: Share summary and next steps
+  event_type: task
+  status: scheduled
+  start_at: <%= Time.current.change(hour: 14, min: 0) %>
+  end_at: <%= Time.current.change(hour: 15, min: 0) %>
+  all_day: false
+  sync_status: pending

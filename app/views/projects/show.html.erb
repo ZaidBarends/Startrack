@@ -1,0 +1,22 @@
+<section class="space-y-5">
+  <header class="flex items-start justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900"><%= @project.title %></h1>
+      <p class="text-sm text-slate-500">Client: <%= @project.client.name %> · <%= @project.status %></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= link_to "Edit", edit_project_path(@project), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= button_to "Delete", project_path(@project), method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+    </div>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-2 text-slate-700">
+    <p><span class="font-medium">Hourly rate:</span> <%= money(@project.hourly_rate, currency: "ZAR") %></p>
+    <p><span class="font-medium">Budget:</span> <%= money(@project.budget_amount, currency: "ZAR") %></p>
+    <p><span class="font-medium">Starts on:</span> <%= @project.starts_on.presence || "-" %></p>
+    <p><span class="font-medium">Ends on:</span> <%= @project.ends_on.presence || "-" %></p>
+    <p><span class="font-medium">Description:</span> <%= @project.description.presence || "-" %></p>
+  </section>
+
+  <%= link_to "Back to projects", projects_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+</section>

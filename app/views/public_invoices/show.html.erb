@@ -1,0 +1,54 @@
+<section class="mx-auto max-w-3xl space-y-5">
+  <header class="space-y-1">
+    <p class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">Public Invoice</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Invoice <%= @invoice.number %></h1>
+    <p class="text-sm text-slate-500"><%= @invoice.client.name %> · <%= @invoice.status %></p>
+  </header>
+
+  <% if @otp_required %>
+    <section class="rounded-xl border border-slate-200 p-4 space-y-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600">Email Verification Required</h2>
+
+      <%= form_with url: request_otp_public_invoice_path(@invoice.public_token), method: :post, class: "space-y-3" do |form| %>
+        <div>
+          <%= form.label :recipient_email, "Email", class: "mb-1 block text-sm font-medium text-slate-700" %>
+          <%= form.email_field :recipient_email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+        </div>
+        <%= form.submit "Send Verification Code", class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white" %>
+      <% end %>
+
+      <%= form_with url: verify_otp_public_invoice_path(@invoice.public_token), method: :patch, class: "space-y-3" do |form| %>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <%= form.label :recipient_email, "Email", class: "mb-1 block text-sm font-medium text-slate-700" %>
+            <%= form.email_field :recipient_email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+          </div>
+          <div>
+            <%= form.label :otp_code, "Verification Code", class: "mb-1 block text-sm font-medium text-slate-700" %>
+            <%= form.text_field :otp_code, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+          </div>
+        </div>
+        <%= form.submit "Verify", class: "rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700" %>
+      <% end %>
+    </section>
+  <% else %>
+    <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-2 text-slate-700">
+      <p><span class="font-medium">Issue date:</span> <%= @invoice.issue_date.presence || "-" %></p>
+      <p><span class="font-medium">Due date:</span> <%= @invoice.due_date.presence || "-" %></p>
+      <p><span class="font-medium">Total:</span> <%= money(@invoice.total_amount, currency: @invoice.currency) %></p>
+    </section>
+
+    <section class="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
+      <h2 class="font-medium text-slate-700">Line Items</h2>
+      <% @invoice.invoice_line_items.each do |line_item| %>
+        <article class="flex items-center justify-between border-t border-slate-200 pt-3 first:border-t-0 first:pt-0">
+          <div>
+            <p class="font-medium text-slate-900"><%= line_item.description %></p>
+            <p class="text-slate-500">Qty: <%= line_item.quantity %></p>
+          </div>
+          <div class="font-medium text-slate-700"><%= money(line_item.line_total_amount, currency: @invoice.currency) %></div>
+        </article>
+      <% end %>
+    </section>
+  <% end %>
+</section>

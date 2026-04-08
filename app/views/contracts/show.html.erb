@@ -1,0 +1,28 @@
+<section class="space-y-5">
+  <header class="flex items-start justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900"><%= @contract.title %></h1>
+      <p class="text-sm text-slate-500"><%= @contract.client.name %> · <%= @contract.status %></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= link_to "Edit", edit_contract_path(@contract), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= button_to "Delete", contract_path(@contract), method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+    </div>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-2 text-slate-700">
+    <p><span class="font-medium">Project:</span> <%= @contract.project&.title || "-" %></p>
+    <p><span class="font-medium">Template:</span> <%= @contract.contract_template&.name || "-" %></p>
+    <p><span class="font-medium">Expires:</span> <%= @contract.expires_at.presence || "-" %></p>
+    <p><span class="font-medium">Viewed at:</span> <%= @contract.viewed_at.presence || "-" %></p>
+    <p><span class="font-medium">Signed at:</span> <%= @contract.signed_at.presence || "-" %></p>
+    <p><span class="font-medium">Signer:</span> <%= @contract.signer_name.presence || "-" %> <%= @contract.signer_email.present? ? "(#{@contract.signer_email})" : "" %></p>
+    <p><span class="font-medium">Public link:</span> <%= link_to "Open", public_contract_path(@contract.share_token), class: "text-slate-700 underline hover:text-slate-900" %></p>
+  </section>
+
+  <section class="rounded-xl border border-slate-200 p-4 text-sm whitespace-pre-wrap text-slate-700">
+    <%= @contract.body.presence || "No contract body." %>
+  </section>
+
+  <%= link_to "Back to contracts", contracts_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+</section>

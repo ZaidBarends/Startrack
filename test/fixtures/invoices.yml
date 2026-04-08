@@ -1,0 +1,41 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  client: one
+  project: one
+  number: INV-0001
+  issue_date: 2026-02-16
+  due_date: 2026-03-02
+  status: sent
+  currency: ZAR
+  subtotal_amount: 1000.00
+  tax_amount: 100.00
+  discount_amount: 50.00
+  total_amount: 1050.00
+  payment_status: unpaid
+  paid_at:
+  public_token: invoice-token-one
+  sent_at:
+  viewed_at:
+  last_sent_to:
+
+two:
+  account: two
+  client: two
+  project: two
+  number: INV-2001
+  issue_date: 2026-02-16
+  due_date: 2026-03-10
+  status: paid
+  currency: ZAR
+  subtotal_amount: 2000.00
+  tax_amount: 200.00
+  discount_amount: 0
+  total_amount: 2200.00
+  payment_status: paid
+  paid_at: 2026-02-20 10:00:00
+  public_token: invoice-token-two
+  sent_at: 2026-02-17 11:00:00
+  viewed_at: 2026-02-17 11:05:00
+  last_sent_to: user2@example.com

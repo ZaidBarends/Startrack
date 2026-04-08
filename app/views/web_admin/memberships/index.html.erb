@@ -1,0 +1,53 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Memberships</h1>
+    </div>
+    <%= link_to "Back", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 p-4">
+    <%= form_with url: web_admin_memberships_path, method: :get, class: "grid grid-cols-1 gap-3 sm:grid-cols-4" do |form| %>
+      <%= form.text_field :q, placeholder: "Search name/email", value: params[:q], class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.select :role, options_for_select([["Any role", ""]] + User.roles.keys.map { |role| [role.titleize, role] }, params[:role]), {}, class: "rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" %>
+      <%= form.select :status, options_for_select([["Any status", ""]] + User.statuses.keys.map { |status| [status.titleize, status] }, params[:status]), {}, class: "rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white" %>
+      <%= form.submit "Filter", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Role</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @users.each do |user| %>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900"><%= user.name %></td>
+            <td class="px-4 py-3 text-slate-500"><%= user.email %></td>
+            <td class="px-4 py-3 text-slate-700"><%= user.role %></td>
+            <td class="px-4 py-3 text-slate-700"><%= user.status %></td>
+            <td class="px-4 py-3">
+              <%= form_with model: user, url: web_admin_membership_path(user), method: :patch, class: "flex flex-wrap items-center gap-2" do |form| %>
+                <%= form.select :role, options_for_select(User.roles.keys.map { |role| [role.titleize, role] }, user.role), {}, class: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+                <%= form.select :status, options_for_select(User.statuses.keys.map { |status| [status.titleize, status] }, user.status), {}, class: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+                <%= form.submit "Save", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @users.empty? %>
+      <p class="p-6 text-sm text-slate-500">No memberships found.</p>
+    <% end %>
+  </section>
+</section>

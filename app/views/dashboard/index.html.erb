@@ -1,0 +1,33 @@
+<section class="space-y-6" data-controller="dashboard-customization">
+  <header class="space-y-1">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Freelancer Toolkit</h1>
+    <p class="text-sm text-slate-600">Financial snapshot and operational totals.</p>
+  </header>
+
+  <section class="flex flex-wrap items-center gap-2">
+    <%= link_to "📊 Export Excel", export_financials_dashboard_path(format: :xlsx, include_all: true), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+    <div class="flex-1"></div>
+    <%= link_to "✨ Customize Dashboard", edit_dashboard_preferences_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+  </section>
+
+  <section class="space-y-4" data-sortable-container id="dashboard-widgets">
+    <% current_user.get_dashboard_preferences[:widget_order].each do |widget_key| %>
+      <% if current_user.widget_visible?(widget_key) %>
+        <div data-widget-wrapper="<%= widget_key %>">
+          <% case widget_key %>
+          <% when "kpi_trends" %>
+            <%= render "dashboard/kpi_trends" %>
+          <% when "at_risk" %>
+            <%= render "dashboard/at_risk_indicators" %>
+          <% when "financial" %>
+            <%= render "dashboard/financial_summary" %>
+          <% when "usage" %>
+            <%= render "dashboard/usage_metrics" %>
+          <% when "soft_limits" %>
+            <%= render "dashboard/soft_limit_warnings" %>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </section>
+</section>

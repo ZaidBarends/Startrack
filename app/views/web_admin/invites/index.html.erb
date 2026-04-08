@@ -1,0 +1,51 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Invites</h1>
+    </div>
+    <%= link_to "Back", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 p-4 space-y-3">
+    <h2 class="text-sm font-medium text-slate-700">Create Invite</h2>
+    <%= form_with model: @new_user, url: web_admin_invites_path, class: "grid grid-cols-1 gap-3 sm:grid-cols-4" do |form| %>
+      <%= form.text_field :name, placeholder: "Name", class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.email_field :email, placeholder: "Email", class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.select :role, options_for_select(User.roles.keys.map { |role| [role.titleize, role] }, @new_user.role), {}, class: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+      <%= form.submit "Create Invite", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Role</th>
+          <th class="px-4 py-3">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @invited_users.each do |user| %>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900"><%= user.name %></td>
+            <td class="px-4 py-3 text-slate-500"><%= user.email %></td>
+            <td class="px-4 py-3 text-slate-700"><%= user.role %></td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-2">
+                <%= button_to "Resend", resend_web_admin_invite_path(user), method: :patch, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100" %>
+                <%= button_to "Revoke", revoke_web_admin_invite_path(user), method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @invited_users.empty? %>
+      <p class="p-6 text-sm text-slate-500">No pending invites.</p>
+    <% end %>
+  </section>
+</section>

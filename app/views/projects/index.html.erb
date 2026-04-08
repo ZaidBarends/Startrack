@@ -1,0 +1,24 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Projects</h1>
+    <%= link_to "New project", new_project_path, class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+  </header>
+
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <% @projects.each do |project| %>
+      <article class="flex items-center justify-between border-t border-slate-200 p-4 first:border-t-0">
+        <div>
+          <h2 class="font-medium text-slate-900"><%= link_to project.title, project_path(project), class: "hover:text-slate-700" %></h2>
+          <p class="text-sm text-slate-500"><%= project.client.name %></p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= project.status %></p>
+          <p class="text-sm text-slate-600">Budget: <%= money(project.budget_amount, currency: "ZAR") %></p>
+        </div>
+      </article>
+    <% end %>
+    <% if @projects.empty? %>
+      <p class="p-6 text-sm text-slate-500">No projects yet.</p>
+    <% end %>
+  </section>
+</section>

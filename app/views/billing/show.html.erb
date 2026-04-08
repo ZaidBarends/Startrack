@@ -1,0 +1,32 @@
+<section class="space-y-5">
+  <header>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Billing</h1>
+    <p class="text-sm text-slate-500">Subscription and payment provider details for your workspace.</p>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-2 text-slate-700">
+    <p><span class="font-medium">Current Plan:</span> <%= @account.plan %></p>
+    <p><span class="font-medium">Workspace Status:</span> <%= @account.status %></p>
+    <p><span class="font-medium">Payment Provider:</span> <%= @account.payment_provider.presence || "Not connected" %></p>
+    <p><span class="font-medium">Provider Customer ID:</span> <%= @account.provider_customer_id.presence || "Not connected" %></p>
+    <p><span class="font-medium">Provider Subscription ID:</span> <%= @account.provider_subscription_id.presence || "Not active" %></p>
+    <p><span class="font-medium">Provider Subscription Status:</span> <%= @account.provider_subscription_status.presence || "Not active" %></p>
+  </section>
+
+  <section class="rounded-xl border border-slate-200 p-4 text-sm space-y-2 text-slate-700">
+    <h2 class="font-semibold text-slate-800">Usage</h2>
+    <p><span class="font-medium">Clients:</span> <%= @usage_metrics[:clients_total] %></p>
+    <p><span class="font-medium">Projects:</span> <%= @usage_metrics[:projects_total] %></p>
+    <p><span class="font-medium">Monthly Invoices:</span> <%= @usage_metrics[:invoices_monthly] %></p>
+    <p><span class="font-medium">Monthly Contracts:</span> <%= @usage_metrics[:contracts_monthly] %></p>
+  </section>
+
+  <% if @soft_limit_warnings.any? %>
+    <section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 space-y-2">
+      <h2 class="font-semibold">Soft Limit Warnings</h2>
+      <% @soft_limit_warnings.each do |warning| %>
+        <p><%= warning[:label].capitalize %>: <%= warning[:usage] %>/<%= warning[:limit] %></p>
+      <% end %>
+    </section>
+  <% end %>
+</section>

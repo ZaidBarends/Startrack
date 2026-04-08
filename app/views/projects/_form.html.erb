@@ -1,0 +1,52 @@
+<%= form_with model: project, class: "space-y-5" do |form| %>
+  <% if project.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+      <ul class="list-disc ml-5">
+        <% project.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :client_id, "Client", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :client_id, current_account.clients.order(:name), :id, :name, { prompt: "Select client" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :title, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :title, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :status, Project::STATUSES, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :hourly_rate, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :hourly_rate, inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :budget_amount, "Budget", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :budget_amount, inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :starts_on, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :starts_on, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :ends_on, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :ends_on, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "mb-1 block text-sm font-medium text-slate-700" %>
+    <%= form.text_area :description, rows: 4, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= form.submit class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    <%= link_to "Cancel", projects_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

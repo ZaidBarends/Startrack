@@ -1,0 +1,33 @@
+items:
+  - id: team_roles_permissions
+    title: Team roles and permissions model
+    phase: post_mvp
+    risk_tag: security
+    acceptance_criteria:
+      - "Define owner/admin/member roles with explicit action matrix"
+      - "Add policy coverage tests for each protected resource"
+      - "Prevent privilege escalation across account boundaries"
+  - id: client_portal_messaging
+    title: Client portal messaging and files
+    phase: post_mvp
+    risk_tag: trust
+    acceptance_criteria:
+      - "Client can view invoices/contracts and send messages"
+      - "Message attachments are virus scanned and auditable"
+      - "Unread indicators and notification preferences are persisted"
+  - id: forecasting_cashflow
+    title: Cashflow forecasting module
+    phase: post_mvp
+    risk_tag: financial
+    acceptance_criteria:
+      - "Generate 30/60/90 day forecast from invoices and recurring schedules"
+      - "Expose scenario toggles for probability-weighted payments"
+      - "Display confidence bands with documented assumptions"
+  - id: public_api_v1
+    title: Public API v1 and tokens
+    phase: post_mvp
+    risk_tag: platform
+    acceptance_criteria:
+      - "Issue scoped API tokens with rotation and revocation"
+      - "Ship read/write endpoints for clients, projects, and invoices"
+      - "Publish OpenAPI spec and rate limit policy"

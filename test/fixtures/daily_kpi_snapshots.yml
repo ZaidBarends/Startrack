@@ -1,0 +1,19 @@
+one_current:
+  account: one
+  snapshot_on: <%= Date.current %>
+  revenue_amount: 1500.00
+  outstanding_amount: 400.00
+  expenses_amount: 500.00
+  profit_amount: 1000.00
+  overdue_invoices_count: 2
+  unsigned_contracts_count: 1
+
+one_previous:
+  account: one
+  snapshot_on: <%= Date.current - 30.days %>
+  revenue_amount: 1000.00
+  outstanding_amount: 300.00
+  expenses_amount: 450.00
+  profit_amount: 550.00
+  overdue_invoices_count: 1
+  unsigned_contracts_count: 1

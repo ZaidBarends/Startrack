@@ -1,0 +1,73 @@
+<section class="mx-auto max-w-3xl space-y-5">
+  <header class="space-y-1">
+    <p class="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">Public Contract</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900"><%= @contract.title %></h1>
+    <p class="text-sm text-slate-500"><%= @contract.client.name %> · Status: <%= @contract.status %></p>
+  </header>
+
+  <% if @otp_required %>
+    <section class="rounded-xl border border-slate-200 p-4 space-y-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600">Email Verification Required</h2>
+
+      <%= form_with url: request_otp_public_contract_path(@contract.share_token), method: :post, class: "space-y-3" do |form| %>
+        <div>
+          <%= form.label :recipient_email, "Email", class: "mb-1 block text-sm font-medium text-slate-700" %>
+          <%= form.email_field :recipient_email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+        </div>
+        <%= form.submit "Send Verification Code", class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white" %>
+      <% end %>
+
+      <%= form_with url: verify_otp_public_contract_path(@contract.share_token), method: :patch, class: "space-y-3" do |form| %>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <%= form.label :recipient_email, "Email", class: "mb-1 block text-sm font-medium text-slate-700" %>
+            <%= form.email_field :recipient_email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+          </div>
+          <div>
+            <%= form.label :otp_code, "Verification Code", class: "mb-1 block text-sm font-medium text-slate-700" %>
+            <%= form.text_field :otp_code, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+          </div>
+        </div>
+        <%= form.submit "Verify", class: "rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700" %>
+      <% end %>
+    </section>
+  <% else %>
+    <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 whitespace-pre-wrap">
+      <%= @contract.body.presence || "No contract content available." %>
+    </section>
+
+    <% if @contract.signed? %>
+      <section class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 space-y-1">
+        <p class="font-medium">Signed by <%= @contract.signer_name %></p>
+        <p><%= @contract.signer_email %></p>
+        <p>Signed at <%= l(@contract.signed_at, format: :long) if @contract.signed_at.present? %></p>
+        <p>Signature: <%= @contract.signer_signature %></p>
+      </section>
+    <% else %>
+      <section class="rounded-xl border border-slate-200 p-4 space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600">Sign Contract</h2>
+        <%= form_with model: @contract, url: sign_public_contract_path(@contract.share_token), method: :patch, class: "space-y-4" do |form| %>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <%= form.label :signer_name, "Full Name", class: "mb-1 block text-sm font-medium text-slate-700" %>
+              <%= form.text_field :signer_name, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+            </div>
+            <div>
+              <%= form.label :signer_email, "Email", class: "mb-1 block text-sm font-medium text-slate-700" %>
+              <%= form.email_field :signer_email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+            </div>
+          </div>
+
+          <div>
+            <%= form.label :signer_signature, "Typed Signature", class: "mb-1 block text-sm font-medium text-slate-700" %>
+            <%= form.text_field :signer_signature, placeholder: "Type your full legal name", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+          </div>
+
+          <p class="text-xs text-slate-500">By signing, you agree this typed signature is your legally binding acceptance.</p>
+
+          <%= form.submit "Sign Contract", class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+        <% end %>
+      </section>
+    <% end %>
+  <% end %>
+</section>

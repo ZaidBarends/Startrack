@@ -1,0 +1,49 @@
+<%= form_with model: client, class: "space-y-5" do |form| %>
+  <% if client.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+      <p class="font-medium">Please fix the following:</p>
+      <ul class="list-disc ml-5">
+        <% client.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :name, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :name, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :company_name, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :company_name, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :email, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.email_field :email, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :phone, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :phone, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :category, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :category, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :status, Client::STATUSES, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :notes, class: "mb-1 block text-sm font-medium text-slate-700" %>
+    <%= form.text_area :notes, rows: 4, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= form.submit class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    <%= link_to "Cancel", clients_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

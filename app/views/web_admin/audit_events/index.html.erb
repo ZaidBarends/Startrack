@@ -1,0 +1,44 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Audit Feed</h1>
+    </div>
+    <%= link_to "Back", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 p-4">
+    <%= form_with url: web_admin_audit_events_path, method: :get, class: "grid grid-cols-1 gap-3 sm:grid-cols-5" do |form| %>
+      <%= form.text_field :event_type, value: params[:event_type], placeholder: "event_type", class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.text_field :entity_type, value: params[:entity_type], placeholder: "entity_type", class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.date_field :from, value: params[:from], class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.date_field :to, value: params[:to], class: "rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+      <%= form.submit "Filter", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3">Event Type</th>
+          <th class="px-4 py-3">Entity</th>
+          <th class="px-4 py-3">Occurred At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @events.each do |event| %>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900"><%= event.event_type %></td>
+            <td class="px-4 py-3 text-slate-500"><%= [event.entity_type, event.entity_id].compact.join("#") %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(event.occurred_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @events.empty? %>
+      <p class="p-6 text-sm text-slate-500">No audit events found.</p>
+    <% end %>
+  </section>
+</section>

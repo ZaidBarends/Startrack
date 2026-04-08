@@ -1,0 +1,55 @@
+<%= form_with model: schedule, class: "space-y-5" do |form| %>
+  <% if schedule.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+      <ul class="list-disc ml-5">
+        <% schedule.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :name, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :name, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :source_invoice_id, "Source Invoice", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :source_invoice_id, current_account.invoices.order(issue_date: :desc), :id, :number, { prompt: "Select invoice" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :frequency, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :frequency, RecurringInvoiceSchedule.frequencies.keys, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :interval_count, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.number_field :interval_count, min: 1, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :payment_terms_days, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.number_field :payment_terms_days, min: 1, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :next_run_on, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :next_run_on, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :ends_on, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :ends_on, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :status, RecurringInvoiceSchedule.statuses.keys, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div class="mt-7 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+      <%= form.check_box :auto_send, class: "h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400" %>
+      <%= form.label :auto_send, class: "text-sm font-medium text-slate-700" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= form.submit class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    <%= link_to "Cancel", recurring_invoice_schedules_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

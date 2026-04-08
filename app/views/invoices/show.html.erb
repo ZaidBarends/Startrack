@@ -1,0 +1,54 @@
+<section class="space-y-5">
+  <header class="flex items-start justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Invoice <%= @invoice.number %></h1>
+      <p class="text-sm text-slate-500"><%= @invoice.client.name %> · <%= @invoice.status %> · <%= @invoice.payment_status %></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= button_to "Send Invoice", send_invoice_invoice_path(@invoice), method: :patch, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <% unless @invoice.payment_paid? %>
+        <%= button_to "Pay with Card", start_checkout_invoice_path(@invoice), method: :post, class: "rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100" %>
+      <% end %>
+      <%= link_to "Download PDF", download_pdf_invoice_path(@invoice), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= link_to "Public Link", public_invoice_path(@invoice.public_token), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <% if @invoice.payment_status == "paid" %>
+        <%= button_to "Mark Unpaid", mark_unpaid_invoice_path(@invoice), method: :patch, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <% else %>
+        <%= button_to "Mark Paid", mark_paid_invoice_path(@invoice), method: :patch, class: "rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100" %>
+      <% end %>
+      <%= link_to "Edit", edit_invoice_path(@invoice), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= button_to "Delete", invoice_path(@invoice), method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+    </div>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-2 text-slate-700">
+    <p><span class="font-medium">Issue date:</span> <%= @invoice.issue_date.presence || "-" %></p>
+    <p><span class="font-medium">Due date:</span> <%= @invoice.due_date.presence || "-" %></p>
+    <p><span class="font-medium">Currency:</span> <%= @invoice.currency %></p>
+    <p><span class="font-medium">Subtotal:</span> <%= money(@invoice.subtotal_amount, currency: @invoice.currency) %></p>
+    <p><span class="font-medium">Tax:</span> <%= money(@invoice.tax_amount, currency: @invoice.currency) %></p>
+    <p><span class="font-medium">Discount:</span> <%= money(@invoice.discount_amount, currency: @invoice.currency) %></p>
+    <p><span class="font-medium">Total:</span> <%= money(@invoice.total_amount, currency: @invoice.currency) %></p>
+    <p><span class="font-medium">Sent at:</span> <%= @invoice.sent_at.presence || "-" %></p>
+    <p><span class="font-medium">Viewed at:</span> <%= @invoice.viewed_at.presence || "-" %></p>
+    <p><span class="font-medium">Last sent to:</span> <%= @invoice.last_sent_to.presence || "-" %></p>
+  </section>
+
+  <section class="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
+    <h2 class="font-medium text-slate-700">Line Items</h2>
+    <% @invoice.invoice_line_items.each do |line_item| %>
+      <article class="flex items-center justify-between border-t border-slate-200 pt-3 first:border-t-0 first:pt-0">
+        <div>
+          <p class="font-medium text-slate-900"><%= line_item.description %></p>
+          <p class="text-slate-500">Qty: <%= line_item.quantity %> · Unit: <%= money(line_item.unit_price_amount, currency: @invoice.currency) %></p>
+        </div>
+        <div class="font-medium text-slate-700"><%= money(line_item.line_total_amount, currency: @invoice.currency) %></div>
+      </article>
+    <% end %>
+    <% if @invoice.invoice_line_items.empty? %>
+      <p class="text-slate-500">No line items.</p>
+    <% end %>
+  </section>
+
+  <%= link_to "Back to invoices", invoices_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+</section>

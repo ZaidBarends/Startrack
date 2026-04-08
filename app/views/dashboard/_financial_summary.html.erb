@@ -1,0 +1,30 @@
+<section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" data-widget="financial">
+  <article class="rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Paid Revenue</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-2 text-2xl font-semibold text-slate-900"><%= money(@revenue_amount, currency: "ZAR") %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Outstanding</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-2 text-2xl font-semibold text-slate-900"><%= money(@outstanding_amount, currency: "ZAR") %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Expenses</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-2 text-2xl font-semibold text-slate-900"><%= money(@expenses_amount, currency: "ZAR") %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Profit</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-2 text-2xl font-semibold text-slate-900"><%= money(@profit_amount, currency: "ZAR") %></p>
+  </article>
+</section>

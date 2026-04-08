@@ -1,0 +1,30 @@
+<section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" data-widget="kpi_trends">
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Revenue Trend (30d)</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @kpi_trends[:revenue].present? ? "#{@kpi_trends[:revenue]}%" : "N/A" %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Profit Trend (30d)</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @kpi_trends[:profit].present? ? "#{@kpi_trends[:profit]}%" : "N/A" %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Outstanding Trend (30d)</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @kpi_trends[:outstanding].present? ? "#{@kpi_trends[:outstanding]}%" : "N/A" %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Overdue Trend (30d)</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @kpi_trends[:overdue_invoices].present? ? "#{@kpi_trends[:overdue_invoices]}%" : "N/A" %></p>
+  </article>
+</section>

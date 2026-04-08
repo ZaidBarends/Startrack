@@ -1,0 +1,30 @@
+<section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" data-widget="usage">
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Monthly Invoices</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @usage_metrics[:invoices_monthly] %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Monthly Contracts</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @usage_metrics[:contracts_monthly] %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Total Clients</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @usage_metrics[:clients_total] %></p>
+  </article>
+  <article class="rounded-xl border border-slate-200 p-4 cursor-move hover:shadow-md transition" data-widget-card>
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-medium text-slate-600">Total Projects</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </div>
+    <p class="mt-1 text-2xl font-semibold text-slate-900"><%= @usage_metrics[:projects_total] %></p>
+  </article>
+</section>

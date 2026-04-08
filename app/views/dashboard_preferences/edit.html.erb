@@ -1,0 +1,55 @@
+<section class="space-y-6">
+  <header class="space-y-1">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Customize Dashboard</h1>
+    <p class="text-sm text-slate-600">Choose which widgets to display on your dashboard.</p>
+  </header>
+
+  <section class="rounded-lg border border-slate-200 bg-white p-6">
+    <form action="<%= dashboard_preferences_path %>" method="POST" class="space-y-6">
+      <input type="hidden" name="_method" value="PATCH">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+      <fieldset>
+        <legend class="text-lg font-semibold text-slate-900 mb-4">Dashboard Widgets</legend>
+        <div class="space-y-4">
+          <% @widget_options.each do |option| %>
+            <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+              <input
+                type="checkbox"
+                name="dashboard_preferences[visible_widgets][]"
+                value="<%= option[:key] %>"
+                <%= 'checked' if @visible_widgets.include?(option[:key]) %>
+                class="mt-1 rounded border-slate-300"
+              >
+              <div class="flex-1">
+                <p class="font-medium text-slate-900"><%= option[:label] %></p>
+                <p class="text-sm text-slate-500"><%= option[:description] %></p>
+              </div>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <div class="flex gap-3">
+        <%= link_to "Cancel", dashboard_path, class: "rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 transition" %>
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition">
+          Save Preferences
+        </button>
+        <button
+          type="submit"
+          name="action_intent"
+          value="reset"
+          class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+          onclick="return confirm('Reset to default dashboard layout?');"
+        >
+          Reset to Default
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+    <h2 class="font-semibold text-slate-900 mb-2">About Widget Ordering</h2>
+    <p class="text-sm text-slate-600">You can drag and drop widget cards on your dashboard to customize their display order. The order will be automatically saved.</p>
+  </section>
+</section>

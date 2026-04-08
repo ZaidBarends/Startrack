@@ -1,0 +1,28 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Invoices</h1>
+    <div class="flex items-center gap-2">
+      <%= link_to "Recurring", recurring_invoice_schedules_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= link_to "Export CSV", export_invoices_path(format: :csv), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= link_to "New invoice", new_invoice_path, class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    </div>
+  </header>
+
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <% @invoices.each do |invoice| %>
+      <article class="flex items-center justify-between border-t border-slate-200 p-4 first:border-t-0">
+        <div>
+          <h2 class="font-medium text-slate-900"><%= link_to invoice.number, invoice_path(invoice), class: "hover:text-slate-700" %></h2>
+          <p class="text-sm text-slate-500"><%= invoice.client.name %> · <%= invoice.status %></p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= invoice.payment_status %></p>
+          <p class="text-sm font-medium text-slate-700"><%= money(invoice.total_amount, currency: invoice.currency) %></p>
+        </div>
+      </article>
+    <% end %>
+    <% if @invoices.empty? %>
+      <p class="p-6 text-sm text-slate-500">No invoices yet.</p>
+    <% end %>
+  </section>
+</section>

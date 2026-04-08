@@ -1,0 +1,39 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Account Controls</h1>
+    </div>
+    <%= link_to "Back", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+  </header>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <%= form_with model: @account, url: web_admin_account_controls_path, method: :patch do |form| %>
+      <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <tr>
+            <th class="px-4 py-3">Control</th>
+            <th class="px-4 py-3">Value</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900">Plan</td>
+            <td class="px-4 py-3">
+              <%= form.select :plan, options_for_select(Account.plans.keys.map { |plan| [plan.titleize, plan] }, @account.plan), {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+            </td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900">Status</td>
+            <td class="px-4 py-3">
+              <%= form.select :status, options_for_select(Account.statuses.keys.map { |status| [status.titleize, status] }, @account.status), {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="border-t border-slate-200 p-4">
+        <%= form.submit "Save Controls", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+      </div>
+    <% end %>
+  </section>
+</section>

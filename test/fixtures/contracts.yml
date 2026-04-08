@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  client: one
+  project: one
+  contract_template: one
+  title: Acme Service Agreement
+  body: Standard agreement terms
+  status: sent
+  sent_at: 2026-02-16 18:36:32
+  signed_at: 2026-02-16 18:36:32
+  expires_at: 2026-02-16
+  share_token: token-one
+
+two:
+  account: two
+  client: two
+  project: two
+  contract_template: two
+  title: Beta Service Agreement
+  body: Alternate agreement terms
+  status: draft
+  sent_at: 2026-02-16 18:36:32
+  signed_at: 2026-02-16 18:36:32
+  expires_at: 2026-02-16
+  share_token: token-two

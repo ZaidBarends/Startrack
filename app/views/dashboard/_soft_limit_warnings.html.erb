@@ -1,0 +1,16 @@
+<% if @soft_limit_warnings.any? %>
+  <section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 space-y-2 cursor-move hover:shadow-md transition" data-widget="soft_limits" data-widget-card>
+    <header class="flex items-center justify-between">
+      <h2 class="font-semibold">Soft Limit Warnings</h2>
+      <span class="text-slate-400 opacity-0 group-hover:opacity-100 transition" title="Drag to reorder">⋮</span>
+    </header>
+    <% @soft_limit_warnings.each do |warning| %>
+      <p>
+        <span class="font-medium"><%= warning[:label].capitalize %>:</span>
+        <%= warning[:usage] %>/<%= warning[:limit] %>
+        (over by <%= warning[:over_by] %>)
+      </p>
+    <% end %>
+    <p class="text-xs">You can continue using these features, but upgrading your plan is recommended.</p>
+  </section>
+<% end %>

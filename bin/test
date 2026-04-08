@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+
+set -e
+
+if [ "${SKIP_DOCKER_DB:-0}" != "1" ] && [ -f "docker-compose.yml" ]; then
+  if command -v docker >/dev/null 2>&1; then
+    if docker compose version >/dev/null 2>&1; then
+      if ! docker compose ps --status running --services 2>/dev/null | grep -qx "db"; then
+        echo "Starting database container (db)..."
+        docker compose up -d db >/dev/null
+      fi
+    fi
+  fi
+fi
+
+exec bin/rails test "$@"

@@ -1,0 +1,8 @@
+one:
+  account: one
+  user: one
+  access_token: fake-access-token
+  refresh_token: fake-refresh-token
+  expires_at: <%= 30.minutes.from_now %>
+  calendar_id: primary
+  sync_enabled: true

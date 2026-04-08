@@ -1,0 +1,22 @@
+one:
+  account: one
+  client: one
+  title: Follow up kickoff notes
+  description: Share summary and next steps
+  status: todo
+  priority: medium
+  due_date: <%= Date.current + 2.days %>
+  estimated_duration_minutes: 45
+  is_template: false
+
+template_one:
+  account: one
+  client: one
+  title: Weekly status check-in
+  description: Prepare and send weekly status
+  status: todo
+  priority: high
+  due_date: <%= Date.current + 7.days %>
+  estimated_duration_minutes: 30
+  is_template: true
+  template_category: weekly

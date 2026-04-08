@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  client: one
+  title: Website Redesign
+  status: active
+  starts_on: 2026-02-16
+  ends_on: 2026-03-31
+  hourly_rate: 120
+  budget_amount: 5000.00
+  description: Primary fixture project
+
+two:
+  account: two
+  client: two
+  title: Mobile App Build
+  status: on_hold
+  starts_on: 2026-02-16
+  ends_on: 2026-04-15
+  hourly_rate: 95
+  budget_amount: 3500.00
+  description: Secondary fixture project

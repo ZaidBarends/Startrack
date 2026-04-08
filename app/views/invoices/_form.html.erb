@@ -1,0 +1,87 @@
+<%= form_with model: invoice, class: "space-y-5", data: { controller: "invoice-totals", action: "invoice:line-items-changed->invoice-totals#recalculate" } do |form| %>
+  <% if invoice.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+      <ul class="list-disc ml-5">
+        <% invoice.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :client_id, "Client", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :client_id, current_account.clients.order(:name), :id, :name, { prompt: "Select client" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :project_id, "Project", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :project_id, current_account.projects.order(:title), :id, :title, { include_blank: "None" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :number, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :number, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :currency, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :currency, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :issue_date, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :issue_date, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :due_date, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :due_date, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :status, Invoice.statuses.keys, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :payment_status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :payment_status, Invoice.payment_statuses.keys, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :subtotal_amount, "Subtotal", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :subtotal_amount, value: form.object.subtotal_amount.to_d.to_s("F"), readonly: true, class: "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600", data: { invoice_totals_target: "subtotal" } %>
+    </div>
+    <div>
+      <%= form.label :tax_amount, "Tax", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :tax_amount, value: form.object.tax_amount.to_d.to_s("F"), readonly: true, class: "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600", data: { invoice_totals_target: "tax" } %>
+    </div>
+    <div>
+      <%= form.label :discount_amount, "Discount", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :discount_amount, value: form.object.discount_amount.to_d.to_s("F"), readonly: true, class: "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600", data: { invoice_totals_target: "discount" } %>
+    </div>
+    <div>
+      <%= form.label :total_amount, "Total", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :total_amount, value: form.object.total_amount.to_d.to_s("F"), readonly: true, class: "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600", data: { invoice_totals_target: "total" } %>
+    </div>
+  </div>
+
+  <section class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4" data-controller="nested-form">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600">Line Items</h2>
+      <button type="button" data-action="click->nested-form#add" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Add line item</button>
+    </div>
+
+    <template data-nested-form-target="template">
+      <%= form.fields_for :invoice_line_items, InvoiceLineItem.new, child_index: "NEW_RECORD" do |line_form| %>
+        <%= render "line_item_fields", line_form: line_form %>
+      <% end %>
+    </template>
+
+    <div class="space-y-3" data-nested-form-target="container">
+      <%= form.fields_for :invoice_line_items do |line_form| %>
+        <%= render "line_item_fields", line_form: line_form %>
+      <% end %>
+    </div>
+
+  </section>
+
+  <div class="flex items-center gap-2">
+    <%= form.submit class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    <%= link_to "Cancel", invoices_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

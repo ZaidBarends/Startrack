@@ -1,0 +1,10 @@
+Hello <%= @invoice.client.name %>,
+
+Your invoice <%= @invoice.number %> is ready.
+
+Total: <%= money(@invoice.total_amount, currency: @invoice.currency) %>
+Due date: <%= @invoice.due_date %>
+
+View online: <%= public_invoice_url(@invoice.public_token) %>
+
+Thank you.

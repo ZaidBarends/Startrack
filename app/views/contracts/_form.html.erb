@@ -1,0 +1,65 @@
+<%= form_with model: contract, class: "space-y-5" do |form| %>
+  <% if contract.errors.any? %>
+    <div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+      <ul class="list-disc ml-5">
+        <% contract.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :client_id, "Client", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :client_id, current_account.clients.order(:name), :id, :name, { prompt: "Select client" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :project_id, "Project", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :project_id, current_account.projects.order(:title), :id, :title, { include_blank: "None" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :contract_template_id, "Template", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :contract_template_id, current_account.contract_templates.order(:name), :id, :name, { include_blank: "None" }, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.select :status, Contract.statuses.keys, {}, class: "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :title, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.text_field :title, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= form.label :expires_at, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= form.date_field :expires_at, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :body, class: "mb-1 block text-sm font-medium text-slate-700" %>
+    <%= form.text_area :body, rows: 10, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+  </div>
+
+  <section class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600">Template Variables</h2>
+    <p class="text-xs text-slate-500">Use placeholders in contract body like <span class="font-mono">{{client.name}}</span>.</p>
+    <div class="flex flex-wrap gap-2">
+      <% @template_variables.each do |variable| %>
+        <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-mono text-slate-700"><%= "{{#{variable}}}" %></span>
+      <% end %>
+    </div>
+
+    <% if @template_preview.present? %>
+      <div class="space-y-1">
+        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">Template Preview</h3>
+        <p class="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700 whitespace-pre-wrap"><%= @template_preview %></p>
+      </div>
+    <% end %>
+  </section>
+
+  <div class="flex items-center gap-2">
+    <%= form.submit class: "rounded-lg border border-slate-200 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    <%= link_to "Cancel", contracts_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

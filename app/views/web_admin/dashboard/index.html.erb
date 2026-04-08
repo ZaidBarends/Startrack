@@ -1,0 +1,74 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Owner Console</h1>
+      <p class="text-sm text-slate-500">Route: /web-admin</p>
+    </div>
+    <div class="text-sm text-slate-500">Account: <%= @account.slug %></div>
+  </header>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3">Metric</th>
+          <th class="px-4 py-3">Value</th>
+          <th class="px-4 py-3">Details</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Account</td>
+          <td class="px-4 py-3 text-slate-700"><%= @account.name %></td>
+          <td class="px-4 py-3 text-slate-500">Plan: <%= @account.plan %> · Status: <%= @account.status %></td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Members</td>
+          <td class="px-4 py-3 text-slate-700"><%= @members_count %></td>
+          <td class="px-4 py-3 text-slate-500">Active: <%= @active_count %></td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Owners</td>
+          <td class="px-4 py-3 text-slate-700"><%= @owner_count %></td>
+          <td class="px-4 py-3 text-slate-500">At least one active owner required</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <% if @memberships.size > 1 %>
+    <section class="rounded-xl border border-slate-200 p-4">
+      <h2 class="text-sm font-medium text-slate-700 mb-2">Account Context</h2>
+      <%= form_with url: web_admin_account_switch_path, method: :patch, class: "flex items-center gap-2" do |form| %>
+        <%= form.select :membership_id,
+                        options_for_select(@memberships.map { |membership| [membership.account.name, membership.id] }, current_membership&.id),
+                        {},
+                        class: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" %>
+        <%= form.submit "Switch", class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3">Event Type</th>
+          <th class="px-4 py-3">Occurred At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @recent_events.each do |event| %>
+          <tr>
+            <td class="px-4 py-3 text-slate-700"><%= event.event_type %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(event.occurred_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @recent_events.empty? %>
+      <p class="p-4 text-sm text-slate-500">No events yet.</p>
+    <% end %>
+  </section>
+</section>

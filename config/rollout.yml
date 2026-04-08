@@ -1,0 +1,36 @@
+default: &default
+  stage: internal
+  stages:
+    internal:
+      description: Internal-only rollout for workspace maintainers
+      expected_flags:
+        public_signing: true
+        public_otp_verification: true
+        payfast_payments: true
+        recurring_generation: true
+        soft_limit_nudges: true
+    canary:
+      description: Canary rollout for a controlled subset of production traffic
+      expected_flags:
+        public_signing: true
+        public_otp_verification: true
+        payfast_payments: true
+        recurring_generation: true
+        soft_limit_nudges: true
+    full:
+      description: General availability rollout for all production traffic
+      expected_flags:
+        public_signing: true
+        public_otp_verification: true
+        payfast_payments: true
+        recurring_generation: true
+        soft_limit_nudges: true
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

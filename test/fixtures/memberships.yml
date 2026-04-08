@@ -1,0 +1,11 @@
+one_owner:
+  user: one
+  account: one
+  role: 0
+  status: 0
+
+two_admin:
+  user: two
+  account: two
+  role: 1
+  status: 0

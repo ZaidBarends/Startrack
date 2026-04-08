@@ -1,0 +1,27 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Expenses</h1>
+    <div class="flex items-center gap-2">
+      <%= link_to "Export CSV", export_expenses_path(format: :csv), class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+      <%= link_to "New expense", new_expense_path, class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+    </div>
+  </header>
+
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <% @expenses.each do |expense| %>
+      <article class="flex items-center justify-between border-t border-slate-200 p-4 first:border-t-0">
+        <div>
+          <h2 class="font-medium text-slate-900"><%= link_to expense.description, expense_path(expense), class: "hover:text-slate-700" %></h2>
+          <p class="text-sm text-slate-500"><%= expense.incurred_on.presence || "No date" %></p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= expense.category %></p>
+          <p class="text-sm font-medium text-slate-700"><%= money(expense.amount, currency: "ZAR") %></p>
+        </div>
+      </article>
+    <% end %>
+    <% if @expenses.empty? %>
+      <p class="p-6 text-sm text-slate-500">No expenses yet.</p>
+    <% end %>
+  </section>
+</section>

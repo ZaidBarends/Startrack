@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  invoice: one
+  description: Design Work
+  quantity: 5
+  unit_price_amount: 100.00
+  tax_percent: 10
+  discount_percent: 0
+  line_total_amount: 550.00
+
+two:
+  invoice: one
+  description: Development Work
+  quantity: 5
+  unit_price_amount: 100.00
+  tax_percent: 10
+  discount_percent: 10
+  line_total_amount: 500.00

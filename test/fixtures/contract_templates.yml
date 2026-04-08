@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  name: MyString
+  contract_type: MyString
+  body: MyText
+  active: false
+
+two:
+  account: two
+  name: MyString
+  contract_type: MyString
+  body: MyText
+  active: false

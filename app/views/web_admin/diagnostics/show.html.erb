@@ -1,0 +1,158 @@
+<section class="space-y-5">
+  <header class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Web Admin</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Diagnostics</h1>
+    </div>
+    <%= link_to "Back", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+  </header>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="2">Feature Flags</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @flags.each do |key, value| %>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900"><%= key %></td>
+            <td class="px-4 py-3 text-slate-700"><%= value %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="2">Rollout Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Stage</td>
+          <td class="px-4 py-3 text-slate-700"><%= @rollout[:stage] %></td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Description</td>
+          <td class="px-4 py-3 text-slate-700"><%= @rollout[:description] %></td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900">Mismatches</td>
+          <td class="px-4 py-3 text-slate-700"><%= @rollout[:mismatches].presence || "none" %></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="2">Recent Billing/Webhook Events</th>
+        </tr>
+        <tr>
+          <th class="px-4 py-3">Event Type</th>
+          <th class="px-4 py-3">Occurred At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @webhook_events.each do |event| %>
+          <tr>
+            <td class="px-4 py-3 text-slate-700"><%= event.event_type %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(event.occurred_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @webhook_events.empty? %>
+      <p class="p-4 text-sm text-slate-500">No billing events found.</p>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="4">Processed Payment Webhook Receipts</th>
+        </tr>
+        <tr>
+          <th class="px-4 py-3">Provider</th>
+          <th class="px-4 py-3">Provider Event ID</th>
+          <th class="px-4 py-3">Event Type</th>
+          <th class="px-4 py-3">Processed At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @processed_webhooks.each do |receipt| %>
+          <tr>
+            <td class="px-4 py-3 text-slate-700"><%= receipt.provider %></td>
+            <td class="px-4 py-3 text-slate-700"><%= receipt.provider_event_id %></td>
+            <td class="px-4 py-3 text-slate-700"><%= receipt.event_type %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(receipt.processed_at || receipt.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @processed_webhooks.empty? %>
+      <p class="p-4 text-sm text-slate-500">No processed webhook receipts for this account.</p>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="3">Replay Drops</th>
+        </tr>
+        <tr>
+          <th class="px-4 py-3">Provider Event ID</th>
+          <th class="px-4 py-3">Webhook Event Type</th>
+          <th class="px-4 py-3">Occurred At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% replay_drops = @webhook_events.select { |event| event.event_type == "billing.webhook_replay_dropped" } %>
+        <% replay_drops.each do |event| %>
+          <tr>
+            <td class="px-4 py-3 text-slate-700"><%= event.metadata["provider_event_id"] %></td>
+            <td class="px-4 py-3 text-slate-700"><%= event.metadata["webhook_event_type"] %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(event.occurred_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if replay_drops.empty? %>
+      <p class="p-4 text-sm text-slate-500">No replay drops detected.</p>
+    <% end %>
+  </section>
+
+  <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3" colspan="2">Recent Security Events</th>
+        </tr>
+        <tr>
+          <th class="px-4 py-3">Event Type</th>
+          <th class="px-4 py-3">Occurred At</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @security_events.each do |event| %>
+          <tr>
+            <td class="px-4 py-3 text-slate-700"><%= event.event_type %></td>
+            <td class="px-4 py-3 text-slate-500"><%= l(event.occurred_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @security_events.empty? %>
+      <p class="p-4 text-sm text-slate-500">No security events found.</p>
+    <% end %>
+  </section>
+</section>

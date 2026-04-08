@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Startrack Zaid" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% web_admin_area = controller_path.start_with?("web_admin/") %>
+    <% show_sidebar = web_admin_area ? web_admin_signed_in? : current_user.present? %>
+    <div class="min-h-screen bg-slate-50 text-slate-900">
+      <header class="border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Freelancer Toolkit</p>
+            <h1 class="text-lg font-semibold leading-none text-slate-900">Startrack</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <% if web_admin_area %>
+              <% if web_admin_signed_in? %>
+                <%= link_to "Web Admin Home", web_admin_root_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Memberships", web_admin_memberships_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= button_to "Sign Out", web_admin_session_path, method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+              <% else %>
+                <%= link_to "Web Admin Sign In", new_web_admin_session_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+              <% end %>
+            <% elsif current_user.present? %>
+              <%= link_to "Dashboard", dashboard_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+              <%= button_to "Sign Out", sign_out_path, method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+            <% else %>
+              <%= link_to "Sign In", sign_in_path, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+              <%= link_to "Get Started", sign_up_path, class: "rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+            <% end %>
+          </div>
+        </div>
+      </header>
+
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 <%= show_sidebar ? 'lg:grid-cols-[220px_minmax(0,1fr)]' : '' %> lg:px-8">
+        <% if show_sidebar %>
+          <aside class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-6 lg:h-fit">
+            <nav class="space-y-1 text-sm">
+              <% if web_admin_area %>
+                <%= link_to "Owner Console", web_admin_root_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Memberships", web_admin_memberships_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Invites", web_admin_invites_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Account Controls", web_admin_account_controls_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Audit Feed", web_admin_audit_events_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Diagnostics", web_admin_diagnostics_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+              <% else %>
+                <%= link_to "Overview", dashboard_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Clients", clients_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Projects", projects_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Invoices", invoices_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Contracts", contracts_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <%= link_to "Expenses", expenses_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <% if feature_enabled?(:calendar) %>
+                  <%= link_to "Calendar", calendar_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+                <% end %>
+                <%= link_to "Billing", billing_path, class: "block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-slate-100" %>
+              <% end %>
+            </nav>
+          </aside>
+        <% end %>
+
+        <main class="space-y-4 <%= show_sidebar ? '' : 'lg:col-span-2' %>">
+          <% if notice.present? %>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><%= notice %></div>
+          <% end %>
+          <% if alert.present? %>
+            <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"><%= alert %></div>
+          <% end %>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+one:
+  account: one
+  source_invoice: one
+  name: Monthly Retainer
+  frequency: monthly
+  interval_count: 1
+  payment_terms_days: 14
+  next_run_on: <%= Date.current %>
+  ends_on:
+  status: active
+  auto_send: false
+  last_run_at:

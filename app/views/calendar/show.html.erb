@@ -1,0 +1,107 @@
+<section class="space-y-5" data-controller="calendar" data-calendar-events-url-value="<%= calendar_events_path %>">
+  <header class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Calendar</h1>
+      <p class="text-sm text-slate-500">Month, week, and day scheduling for custom and task events.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <% if @google_connection&.sync_enabled? %>
+        <%= button_to "Import Google Events", import_events_google_calendar_connection_path, method: :post, class: "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100" %>
+        <%= button_to "Disconnect Google", google_calendar_connection_path, method: :delete, class: "rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100" %>
+      <% else %>
+        <%= button_to "Connect Google Calendar", google_calendar_connection_path, method: :post, class: "rounded-lg border border-slate-900 bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-700" %>
+      <% end %>
+    </div>
+  </header>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-4">
+    <div data-calendar-target="calendar" class="calendar-shell min-h-[640px]"></div>
+  </div>
+
+  <div data-calendar-target="modal" class="hidden">
+    <div class="bg-slate-900/45" style="position: fixed; inset: 0;" data-action="click->calendar#closeModal"></div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5" style="position: relative; z-index: 100000; width: min(100%, 34rem); margin: 4rem auto 2rem;">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 data-calendar-target="modalTitle" class="text-lg font-semibold text-slate-900">Event</h2>
+        <button type="button" data-action="click->calendar#closeModal" class="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100">Close</button>
+      </div>
+      <div data-calendar-target="modalFeedback" class="mb-3 space-y-2"></div>
+      <div data-calendar-target="modalBody"></div>
+    </div>
+  </div>
+</section>
+
+<% content_for :head do %>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js" defer></script>
+  <style>
+    .calendar-shell .fc {
+      font-size: 0.875rem;
+    }
+
+    .calendar-shell .fc-toolbar {
+      margin-bottom: 0.9rem;
+    }
+
+    .calendar-shell .fc-col-header-cell {
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      padding: 0.35rem 0;
+    }
+
+    .calendar-shell .fc-daygrid-day-number,
+    .calendar-shell .fc-timegrid-slot-label-cushion,
+    .calendar-shell .fc-col-header-cell-cushion {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .calendar-shell .fc-day-today {
+      background: #f1f5f9 !important;
+    }
+
+    .calendar-shell .fc-event {
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 0.4rem;
+      padding: 1px 2px;
+    }
+
+    .calendar-shell .fc-daygrid-event-dot {
+      border-color: #0f172a;
+    }
+
+    .calendar-shell .fc .fc-button {
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      box-shadow: none;
+      text-transform: capitalize;
+    }
+
+    .calendar-shell .fc .fc-button-primary:not(:disabled).fc-button-active,
+    .calendar-shell .fc .fc-button-primary:not(:disabled):active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .calendar-click-pop {
+      animation: calendar-click-pop 180ms ease-out;
+    }
+
+    @keyframes calendar-click-pop {
+      0% {
+        transform: scale(0.96);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+<% end %>

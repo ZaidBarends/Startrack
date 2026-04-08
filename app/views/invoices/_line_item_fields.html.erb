@@ -1,0 +1,34 @@
+<div class="space-y-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm" data-nested-form-target="item" data-invoice-totals-target="row">
+  <%= line_form.hidden_field :id %>
+  <%= line_form.hidden_field :_destroy, value: "0", data: { nested_form_target: "destroy" } %>
+
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-2">
+      <%= line_form.label :description, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :description, class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200" %>
+    </div>
+    <div>
+      <%= line_form.label :quantity, class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :quantity, value: line_form.object.quantity.to_d.to_s("F"), inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200", data: { invoice_totals_target: "quantity", action: "input->invoice-totals#recalculate" } %>
+    </div>
+    <div>
+      <%= line_form.label :unit_price_amount, "Unit amount", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :unit_price_amount, value: line_form.object.unit_price_amount.to_d.to_s("F"), inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200", data: { invoice_totals_target: "unitPrice", action: "input->invoice-totals#recalculate" } %>
+    </div>
+    <div>
+      <%= line_form.label :tax_percent, "Tax %", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :tax_percent, value: line_form.object.tax_percent.to_d.to_s("F"), inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200", data: { invoice_totals_target: "taxPercent", action: "input->invoice-totals#recalculate" } %>
+    </div>
+    <div>
+      <%= line_form.label :discount_percent, "Discount %", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :discount_percent, value: line_form.object.discount_percent.to_d.to_s("F"), inputmode: "decimal", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200", data: { invoice_totals_target: "discountPercent", action: "input->invoice-totals#recalculate" } %>
+    </div>
+    <div>
+      <%= line_form.label :line_total_amount, "Line total", class: "mb-1 block text-sm font-medium text-slate-700" %>
+      <%= line_form.text_field :line_total_amount, value: line_form.object.line_total_amount.to_d.to_s("F"), readonly: true, class: "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600", data: { invoice_totals_target: "lineTotal" } %>
+    </div>
+    <div class="flex items-center gap-2 mt-7">
+      <button type="button" data-action="click->nested-form#remove" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Remove</button>
+    </div>
+  </div>
+</div>

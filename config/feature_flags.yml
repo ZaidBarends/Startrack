@@ -1,0 +1,18 @@
+default: &default
+  public_signing: true
+  public_otp_verification: true
+  payfast_payments: true
+  recurring_generation: true
+  soft_limit_nudges: true
+  client_tasks: true
+  calendar: true
+  google_calendar_sync: true
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
